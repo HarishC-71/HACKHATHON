@@ -20,6 +20,18 @@ export function AnalysisProvider({ children }) {
 
   const openAnalysis = useCallback((id) => setState((s) => ({ ...s, currentId: id })), [])
 
+  const removeAnalysis = useCallback((id) => {
+    setState((s) => {
+      const analyses = s.analyses.filter((a) => a.id !== id)
+      const currentId = s.currentId === id ? (analyses[0]?.id ?? null) : s.currentId
+      return { analyses, currentId }
+    })
+  }, [])
+
+  const clearAnalyses = useCallback(() => {
+    setState({ analyses: [], currentId: null })
+  }, [])
+
   const updateCurrent = useCallback((updater) => {
     setState((s) => ({
       ...s,
@@ -28,8 +40,8 @@ export function AnalysisProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ analyses: state.analyses, current, addAnalysis, openAnalysis, updateCurrent }),
-    [state.analyses, current, addAnalysis, openAnalysis, updateCurrent],
+    () => ({ analyses: state.analyses, current, addAnalysis, openAnalysis, removeAnalysis, clearAnalyses, updateCurrent }),
+    [state.analyses, current, addAnalysis, openAnalysis, removeAnalysis, clearAnalyses, updateCurrent],
   )
 
   return <AnalysisContext.Provider value={value}>{children}</AnalysisContext.Provider>
