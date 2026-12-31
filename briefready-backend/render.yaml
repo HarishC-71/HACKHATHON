@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: briefready-backend
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENFORCE_HTTPS
+        value: "true"
+      - key: MAX_REQUEST_CHARS
+        value: "10000"
+      - key: CORS_ORIGIN
+        sync: false
